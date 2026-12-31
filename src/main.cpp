@@ -14,6 +14,8 @@
 MenuManager MM;
 CommManager CM;
 
+bool HaveDisplay = true;
+
 void On_ReceiveESPNOW(const esp_now_recv_info_t *info, const uint8_t *Message, int Size) {
   const uint8_t *MacAddress = info->src_addr;
   CM.ReceiveCommandESPNOW(MacAddress, Message, Size);
@@ -24,6 +26,12 @@ void setup() {
   // Initialize DroneBeeT AtomS3
   auto cfg = M5.config();
   M5.begin(cfg);
+
+  m5::board_t board = M5.getBoard();
+  if (board ==m5::board_t::board_M5AtomS3U) {
+    HaveDisplay = false;
+  }
+
   MM.StartMenu();
 
   // Initialize Serial Comm for PC control
